@@ -1,0 +1,49 @@
+# Runs the tests and builds both programs on GitHub, for each pull request and each push to main
+
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:                       # adds a "Run workflow" button on GitHub
+
+permissions:
+  contents: read
+
+env:
+  PLATFORMIO_VERSION: 6.2.0
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install platformio==$PLATFORMIO_VERSION
+      - run: pio test -e native
+
+  firmware:
+    name: Build ${{ matrix.program }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false                     # if one program fails, still build the other
+      matrix:
+        program: [sensor, display]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      # Keeps the ESP32 tools, so only the first run downloads them
+      - uses: actions/cache@v6
+        with:
+          path: ~/.platformio
+          key: platformio-${{ runner.os }}-${{ matrix.program }}-${{ hashFiles('platformio.ini') }}
+      - run: pip install platformio==$PLATFORMIO_VERSION
+      - run: pio run -e ${{ matrix.program }}

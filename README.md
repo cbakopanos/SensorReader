@@ -38,6 +38,9 @@ compiler (on a Mac: xcode-select --install). In a PlatformIO terminal, run:
 Or in VS Code: PlatformIO icon (alien head) > Project Tasks > native > Advanced > Test.
 The general Test button skips the tests, because it uses the two ESP32 programs.
 
+GitHub also runs the tests and builds both programs, for each pull request and each
+push to main (.github/workflows/build.yml). See the Actions tab on GitHub.
+
 ## Red error LEDs
 
 Each node has a red LED on pin D25. (The small red light on the ESP32 board itself
