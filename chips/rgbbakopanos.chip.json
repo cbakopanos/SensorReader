@@ -1,0 +1,6 @@
+{
+  "name": "RGB Bakopanos",
+  "author": "Pavneet",
+  "pins": ["", "", "", "", "GND", "G", "B", "R"],
+  "display": { "width": 48, "height": 48 }
+}

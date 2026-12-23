@@ -1,0 +1,23 @@
+{
+  "name": "MCP2515",
+  "author": "Pavneet",
+  "pins": ["SI", "SO", "SCK", "CS", "GND", "VCC", "", "INT", "CANL", "CANH", "", ""],
+  "controls": [
+    {
+      "id": "stopSending",
+      "label": "Stop sending (0 = no, 1 = yes)",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    {
+      "id": "stopReceiving",
+      "label": "Stop receiving (0 = no, 1 = yes)",
+      "type": "range",
+      "min": 0,
+      "max": 1,
+      "step": 1
+    }
+  ]
+}

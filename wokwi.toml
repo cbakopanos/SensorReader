@@ -1,0 +1,24 @@
+[wokwi]
+version = 1
+
+[[mcu]]
+part = 'esp1'
+firmware = '.pio/build/sensor/firmware.bin'
+elf = '.pio/build/sensor/firmware.elf'
+
+[[mcu]]
+part = 'esp2'
+firmware = '.pio/build/display/firmware.bin'
+elf = '.pio/build/display/firmware.elf'
+
+[[chip]]
+name = 'mcp2515'
+binary = 'chips/mcp2515.chip.wasm'
+
+[[chip]]
+name = 'rgbbakopanos'
+binary = 'chips/rgbbakopanos.chip.wasm'
+
+[[chip]]
+name = 'canmonitor'
+binary = 'chips/canmonitor.chip.wasm'

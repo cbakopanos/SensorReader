@@ -1,0 +1,8 @@
+# Build output (created by PlatformIO)
+.pio/
+
+# VS Code files that PlatformIO generates for each computer
+.vscode/*
+!.vscode/extensions.json
+
+.DS_Store

@@ -1,0 +1,6 @@
+{
+  "name": "CAN Monitor",
+  "author": "Pavneet",
+  "pins": ["CANH", "CANL", "GND", "", "", ""],
+  "display": { "width": 228, "height": 84 }
+}

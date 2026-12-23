@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "author": "Pavneet",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp1", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp2", "top": 260, "left": 0, "attrs": {} },
+    { "type": "chip-mcp2515", "id": "can1", "top": 54, "left": 200, "attrs": {} },
+    { "type": "chip-mcp2515", "id": "can2", "top": 314, "left": 200, "attrs": {} },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": 40,
+      "left": -200,
+      "rotate": 180,
+      "attrs": { "temperature": "24" }
+    },
+    { "type": "chip-rgbbakopanos", "id": "rgb1", "top": 352, "left": -170, "attrs": {} },
+    { "type": "chip-canmonitor", "id": "mon1", "top": 180, "left": 420, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 158, "left": -150, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 194, "left": -100, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led2", "top": 270, "left": -150, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 306, "left": -100, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp1:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp1:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "ntc1:OUT", "esp1:D34", "green", [ "h-20", "v-46", "h190", "v32.8" ] ],
+    [ "ntc1:GND", "esp1:GND.2", "black", [ "h-10", "v63.4" ] ],
+    [ "ntc1:VCC", "esp1:3V3", "red", [ "h-20", "v139.4", "h349.6", "v-56.9" ] ],
+
+    [ "esp1:D23", "can1:SI", "cyan", [ "h50", "v38.6" ] ],
+    [ "esp1:D19", "can1:SO", "purple", [ "h0" ] ],
+    [ "esp1:D18", "can1:SCK", "gold", [ "h0" ] ],
+    [ "esp1:D5", "can1:CS", "gray", [ "h0" ] ],
+    [ "esp1:GND.1", "can1:GND", "black", [ "h40", "v-48" ] ],
+    [ "esp1:3V3", "can1:VCC", "red", [ "h50", "v-47.9" ] ],
+
+    [ "esp2:D23", "can2:SI", "cyan", [ "h50", "v38.6" ] ],
+    [ "esp2:D19", "can2:SO", "purple", [ "h0" ] ],
+    [ "esp2:D18", "can2:SCK", "gold", [ "h0" ] ],
+    [ "esp2:D5", "can2:CS", "gray", [ "h0" ] ],
+    [ "esp2:GND.1", "can2:GND", "black", [ "h40", "v-48" ] ],
+    [ "esp2:3V3", "can2:VCC", "red", [ "h50", "v-47.9" ] ],
+
+    [ "can1:CANH", "can2:CANH", "orange", [ "h30", "v260" ] ],
+    [ "can1:CANL", "can2:CANL", "magenta", [ "h15", "v260" ] ],
+
+    [ "can1:CANH", "mon1:CANH", "orange", [ "h30" ] ],
+    [ "can1:CANL", "mon1:CANL", "magenta", [ "h15" ] ],
+    [ "can2:GND", "mon1:GND", "black", [] ],
+
+    [ "esp2:D26", "rgb1:R", "orange", [ "h-20" ] ],
+    [ "esp2:D27", "rgb1:B", "blue", [ "h-20" ] ],
+    [ "esp2:D14", "rgb1:G", "limegreen", [ "h-20" ] ],
+    [ "esp2:GND.2", "rgb1:GND", "black", [ "h-30", "v-19.6" ] ],
+    [ "led1:A", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "esp1:D25", "red", [ "h21" ] ],
+    [ "led1:C", "esp1:GND.2", "black", [ "v8", "h123" ] ],
+    [ "led2:A", "r2:1", "red", [ "v0" ] ],
+    [ "r2:2", "esp2:D25", "red", [ "h30" ] ],
+    [ "led2:C", "esp2:GND.2", "black", [ "v8", "h103" ] ],
+
+    [ "esp1:GND.2", "esp2:GND.2", "black", [ "h-200", "v300", "h180", "v-40" ] ]
+  ],
+  "dependencies": {}
+}
