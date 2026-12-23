@@ -6,3 +6,6 @@
 !.vscode/extensions.json
 
 .DS_Store
+
+# Arduino Cloud IDs and keys: never commit this file
+include/cloud_secrets.h

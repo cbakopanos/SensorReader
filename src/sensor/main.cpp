@@ -8,6 +8,7 @@
 #include <mcp2515.h>
 #include "can_protocol.h"                   // message format shared by both nodes
 #include "error_led.h"
+#include "cloud.h"
 
 const int CS_PIN = 5;                      // MCP2515: SCK 18, SO 19, SI 23, CS 5
 const int TEMP_PIN = 34;
@@ -20,6 +21,10 @@ bool canReady = false;                     // false = CAN chip not found
 bool sensorFault = false;                  // broken or shorted sensor wire
 bool noAnswer = false;                     // messages go out, but no other node answers
 bool sendFault = false;                    // message not accepted: the send buffers are full
+
+// Shown in Arduino Cloud, together with sensorFault and noAnswer
+int cloudTemperature = 0;
+bool canFault = false;                     // CAN fault in this node
 
 // Converts the sensor reading to °C
 int toCelsius(int sensorValue)
@@ -38,6 +43,12 @@ void setup()
   canReady = can.setBitrate(CAN_BITRATE, MCP_8MHZ) == MCP2515::ERROR_OK
           && can.setNormalMode() == MCP2515::ERROR_OK;
   Serial.println(canReady ? "Sensor node: CAN ready" : "Sensor node: CAN not found, check wiring");
+
+  addCloudVariable(cloudTemperature, "temperature");
+  addCloudVariable(sensorFault, "sensorFault");
+  addCloudVariable(canFault, "canFault");
+  addCloudVariable(noAnswer, "noAnswer");
+  startCloud(SENSOR_DEVICE_ID, SENSOR_SECRET_KEY);
 }
 
 void sendTemperature()
@@ -53,6 +64,7 @@ void sendTemperature()
   }
 
   int temperature = toCelsius(sensorValue);
+  cloudTemperature = temperature;
 
   struct can_frame message;
   packTemperature(message, temperature);
@@ -82,7 +94,7 @@ ErrorLed findError()
   {
     return ErrorLed::SlowBlink;
   }
-  if (!canReady || (sendFault && !noAnswer))   // messages are stuck in our own CAN chip
+  if (canFault)
   {
     return ErrorLed::FastBlink;
   }
@@ -97,6 +109,7 @@ void loop()
     sendTemperature();
   }
 
+  canFault = !canReady || (sendFault && !noAnswer);   // messages are stuck in our own CAN chip
   updateErrorLed(findError());
 
   delay(10);                               // lets the simulator run faster

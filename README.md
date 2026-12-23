@@ -19,6 +19,7 @@ After changing the code, build again. The simulation restarts by itself.
 - src/sensor/main.cpp    program for ESP32 no. 1 (temperature sensor)
 - src/display/main.cpp   program for ESP32 no. 2 (RGB LED)
 - include/can_protocol.h CAN message format shared by both programs
+- include/cloud.h        Arduino Cloud connection, shared by both programs
 - include/error_led.h    red error LED, shared by both programs
 - diagram.json           the circuit
 - wokwi.toml             which program runs on which board
@@ -51,6 +52,25 @@ is silent and its LED is steady. If only the program of the display node hangs, 
 turns on, because its CAN chip still answers.
 
 When the display node gets no messages, its RGB LED also turns off (grey).
+
+## Arduino Cloud (optional)
+
+Each node can show its temperature and faults in Arduino Cloud. Without IDs and
+keys, the nodes work as usual, without the cloud.
+
+1. In Arduino Cloud, add one ESP32 device per node and save its Device ID and Secret Key.
+2. Create one Thing per device with these variables (Read Only, On change):
+
+   | Thing | Integer number | Boolean |
+   |---|---|---|
+   | Sensor | temperature | sensorFault, canFault, noAnswer |
+   | Display | temperature | noMessages, cannotReceive |
+
+3. Copy include/cloud_secrets.example.h to include/cloud_secrets.h and fill in the
+   IDs and keys. Git ignores this file: do not share it.
+4. Build again and start the simulator. The serial output shows the connection status.
+
+The Wi-Fi name in include/cloud.h is for Wokwi. Change it there for real boards.
 
 ## CAN monitor
 
