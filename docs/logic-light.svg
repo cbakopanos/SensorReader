@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
+  <title id="t">How the display box picks the color</title>
+  <desc id="d">If no temperature arrived in the last 2 seconds, the light is off. Otherwise: 0 degrees or less is blue, 40 degrees or more is red, and everything in between is green.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="328" rx="16" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="40" y="46" font-size="24" text-anchor="start" font-weight="bold">How the display box picks the color</text>
+  <rect x="40" y="80" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="145.0" y="117.0" font-size="17" text-anchor="middle">Did a temperature arrive</text>
+  <text x="145.0" y="140.0" font-size="17" text-anchor="middle">in the last 2 seconds?</text>
+  <path d="M145.0 164 V210" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
+  <path d="M250 122.0 H296" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="157.0" y="192" font-size="16" text-anchor="start" font-weight="bold">No</text>
+  <text x="273.0" y="111.0" font-size="16" text-anchor="middle" font-weight="bold">Yes</text>
+  <circle cx="145.0" cy="242" r="18" fill="#e5e7eb" stroke="#475569" stroke-width="2.5"/>
+  <text x="145.0" y="288" font-size="17" text-anchor="middle" font-weight="bold">Off</text>
+  <text x="145.0" y="308" font-size="15" text-anchor="middle" fill="#475569">no temperature</text>
+  <rect x="302" y="80" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="407.0" y="117.0" font-size="17" text-anchor="middle">Is it</text>
+  <text x="407.0" y="140.0" font-size="17" text-anchor="middle">0 °C or less?</text>
+  <path d="M407.0 164 V210" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
+  <path d="M512 122.0 H558" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="419.0" y="192" font-size="16" text-anchor="start" font-weight="bold">Yes</text>
+  <text x="535.0" y="111.0" font-size="16" text-anchor="middle" font-weight="bold">No</text>
+  <circle cx="407.0" cy="242" r="18" fill="#2563eb" stroke="#475569" stroke-width="2.5"/>
+  <text x="407.0" y="288" font-size="17" text-anchor="middle" font-weight="bold">Blue</text>
+  <text x="407.0" y="308" font-size="15" text-anchor="middle" fill="#475569">cold</text>
+  <rect x="564" y="80" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="669.0" y="117.0" font-size="17" text-anchor="middle">Is it</text>
+  <text x="669.0" y="140.0" font-size="17" text-anchor="middle">40 °C or more?</text>
+  <path d="M669.0 164 V210" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
+  <path d="M774 122.0 H820" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="681.0" y="192" font-size="16" text-anchor="start" font-weight="bold">Yes</text>
+  <text x="797.0" y="111.0" font-size="16" text-anchor="middle" font-weight="bold">No</text>
+  <circle cx="669.0" cy="242" r="18" fill="#dc2626" stroke="#475569" stroke-width="2.5"/>
+  <text x="669.0" y="288" font-size="17" text-anchor="middle" font-weight="bold">Red</text>
+  <text x="669.0" y="308" font-size="15" text-anchor="middle" fill="#475569">hot</text>
+  <circle cx="888" cy="122.0" r="18" fill="#16a34a" stroke="#475569" stroke-width="2.5"/>
+  <text x="888" y="168.0" font-size="17" text-anchor="middle" font-weight="bold">Green</text>
+  <text x="888" y="188.0" font-size="15" text-anchor="middle" fill="#475569">normal</text>
+</svg>

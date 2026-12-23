@@ -2,7 +2,24 @@
 
 ![Overview: a sensor box measures the temperature and sends it by cable to a display box, which shows it as a blue, green or red light](docs/overview.svg)
 
-The same in technical terms:
+## How the boxes decide
+
+Each box asks these questions again and again, from left to right. The first answer
+with a downward arrow decides what the light does. If there is none, the result is at
+the right end.
+
+**The colored light**
+
+![Colored light: off without a recent temperature, blue at 0 °C or less, red at 40 °C or more, otherwise green](docs/logic-light.svg)
+
+**The warning lights**
+
+![Warning lights: blinking for a problem in the box itself, steady when the other box does not respond, otherwise off](docs/logic-warning.svg)
+
+The message chip is the part that sends and receives over the cable (MCP2515).
+All details are in [Red error LEDs](#red-error-leds).
+
+## Technical overview
 
     Temp sensor > ESP32 no. 1 > MCP2515 == CANH/CANL == MCP2515 > ESP32 no. 2 > RGB LED
 
@@ -29,8 +46,13 @@ After changing the code, build again. The simulation restarts by itself.
 - wokwi.toml             which program runs on which board
 - chips/                 custom chips, already compiled (.wasm)
 - chips/canmonitor.*     CAN monitor: shows the latest messages on the bus
+- docs/wiring.md         how to connect the real boards, with pictures
 - lib/autowp-mcp2515/    CAN library by autowp (MIT license)
 - test/                  tests for both programs, with fake hardware in test/fakes/
+
+## Real boards
+
+To build it with real parts, see [Wiring the real boards](docs/wiring.md).
 
 ## Tests
 

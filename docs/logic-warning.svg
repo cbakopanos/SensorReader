@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
+  <title id="t">How each box picks its warning light</title>
+  <desc id="d">Sensor box: a broken thermometer gives slow blinking; a problem with its own message chip gives fast blinking; no answer from the display box gives a steady light; otherwise off. Display box: a problem with its own message chip gives fast blinking; no temperature in the last 2 seconds gives a steady light; otherwise off.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="678" rx="16" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="40" y="46" font-size="24" text-anchor="start" font-weight="bold">How each box picks its warning light</text>
+  <text x="40" y="88" font-size="19" text-anchor="start" font-weight="bold">Sensor box</text>
+  <rect x="40" y="106" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="145.0" y="143.0" font-size="17" text-anchor="middle">Is the thermometer</text>
+  <text x="145.0" y="166.0" font-size="17" text-anchor="middle">broken?</text>
+  <path d="M145.0 190 V236" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
+  <path d="M250 148.0 H296" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="157.0" y="218" font-size="16" text-anchor="start" font-weight="bold">Yes</text>
+  <text x="273.0" y="137.0" font-size="16" text-anchor="middle" font-weight="bold">No</text>
+  <circle cx="145.0" cy="268" r="13" fill="#dc2626" stroke="#475569" stroke-width="2"/>
+  <path d="M145.0 249 V244 M145.0 287 V292 M126.0 268 H121.0 M164.0 268 H169.0" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+  <text x="145.0" y="314" font-size="17" text-anchor="middle" font-weight="bold">Slow blinking</text>
+  <text x="145.0" y="334" font-size="15" text-anchor="middle" fill="#475569">once a second</text>
+  <rect x="302" y="106" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="407.0" y="143.0" font-size="17" text-anchor="middle">Does its own message</text>
+  <text x="407.0" y="166.0" font-size="17" text-anchor="middle">chip have a problem?</text>
+  <path d="M407.0 190 V236" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
+  <path d="M512 148.0 H558" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="419.0" y="218" font-size="16" text-anchor="start" font-weight="bold">Yes</text>
+  <text x="535.0" y="137.0" font-size="16" text-anchor="middle" font-weight="bold">No</text>
+  <circle cx="407.0" cy="268" r="13" fill="#dc2626" stroke="#475569" stroke-width="2"/>
+  <path d="M407.0 249 V244 M407.0 287 V292 M388.0 268 H383.0 M426.0 268 H431.0" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+  <text x="407.0" y="314" font-size="17" text-anchor="middle" font-weight="bold">Fast blinking</text>
+  <text x="407.0" y="334" font-size="15" text-anchor="middle" fill="#475569">twice a second</text>
+  <rect x="564" y="106" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="669.0" y="143.0" font-size="17" text-anchor="middle">Does the display box</text>
+  <text x="669.0" y="166.0" font-size="17" text-anchor="middle">answer?</text>
+  <path d="M669.0 190 V236" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
+  <path d="M774 148.0 H820" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="681.0" y="218" font-size="16" text-anchor="start" font-weight="bold">No</text>
+  <text x="797.0" y="137.0" font-size="16" text-anchor="middle" font-weight="bold">Yes</text>
+  <circle cx="669.0" cy="268" r="13" fill="#dc2626" stroke="#475569" stroke-width="2.5"/>
+  <text x="669.0" y="314" font-size="17" text-anchor="middle" font-weight="bold">Steady</text>
+  <text x="669.0" y="334" font-size="15" text-anchor="middle" fill="#475569">no answer</text>
+  <circle cx="888" cy="148.0" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="888" y="194.0" font-size="17" text-anchor="middle" font-weight="bold">Off</text>
+  <text x="888" y="214.0" font-size="15" text-anchor="middle" fill="#475569">no problem found</text>
+  <path d="M40 366 H960" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="40" y="404" font-size="19" text-anchor="start" font-weight="bold">Display box</text>
+  <rect x="40" y="422" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="145.0" y="459.0" font-size="17" text-anchor="middle">Does its own message</text>
+  <text x="145.0" y="482.0" font-size="17" text-anchor="middle">chip have a problem?</text>
+  <path d="M145.0 506 V552" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
+  <path d="M250 464.0 H296" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="157.0" y="534" font-size="16" text-anchor="start" font-weight="bold">Yes</text>
+  <text x="273.0" y="453.0" font-size="16" text-anchor="middle" font-weight="bold">No</text>
+  <circle cx="145.0" cy="584" r="13" fill="#dc2626" stroke="#475569" stroke-width="2"/>
+  <path d="M145.0 565 V560 M145.0 603 V608 M126.0 584 H121.0 M164.0 584 H169.0" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+  <text x="145.0" y="630" font-size="17" text-anchor="middle" font-weight="bold">Fast blinking</text>
+  <text x="145.0" y="650" font-size="15" text-anchor="middle" fill="#475569">twice a second</text>
+  <rect x="302" y="422" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="407.0" y="459.0" font-size="17" text-anchor="middle">Did a temperature arrive</text>
+  <text x="407.0" y="482.0" font-size="17" text-anchor="middle">in the last 2 seconds?</text>
+  <path d="M407.0 506 V552" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
+  <path d="M512 464.0 H558" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="419.0" y="534" font-size="16" text-anchor="start" font-weight="bold">No</text>
+  <text x="535.0" y="453.0" font-size="16" text-anchor="middle" font-weight="bold">Yes</text>
+  <circle cx="407.0" cy="584" r="13" fill="#dc2626" stroke="#475569" stroke-width="2.5"/>
+  <text x="407.0" y="630" font-size="17" text-anchor="middle" font-weight="bold">Steady</text>
+  <text x="407.0" y="650" font-size="15" text-anchor="middle" fill="#475569">no temperature</text>
+  <circle cx="626" cy="464.0" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="626" y="510.0" font-size="17" text-anchor="middle" font-weight="bold">Off</text>
+  <text x="626" y="530.0" font-size="15" text-anchor="middle" fill="#475569">no problem found</text>
+</svg>

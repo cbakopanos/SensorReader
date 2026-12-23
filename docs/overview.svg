@@ -1,24 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
   <title id="t">How the temperature light works</title>
-  <desc id="d">A thermometer is connected to a sensor box. The sensor box sends the temperature through a cable to a display box, which turns on a colored light: blue for cold, green for normal, red for hot. Both boxes can also show their information online.</desc>
+  <desc id="d">A thermometer is connected to a sensor box. The sensor box sends the temperature through a cable to a display box, which turns on a colored light: blue for cold, green for normal, red for hot. Each box has a red warning light for problems. Both boxes have Wi-Fi. Through Arduino Cloud, which is optional, people can see a dashboard with a temperature graph and send program updates to both boxes. A mobile app connects to Arduino Cloud and shows the same temperature.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
     </marker>
   </defs>
 
-  <rect x="1" y="1" width="998" height="658" rx="16" fill="#ffffff" stroke="#d1d5db"/>
+  <rect x="1" y="1" width="998" height="758" rx="16" fill="#ffffff" stroke="#d1d5db"/>
   <text x="40" y="50" font-size="28" font-weight="bold">A light that shows how warm it is</text>
 
-  <!-- Online view (optional) -->
+  <!-- Arduino Cloud (optional): information goes up, program updates come down -->
   <g fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6">
-    <path d="M290 240 V145 H384" marker-end="url(#arrow)"/>
-    <path d="M710 240 V145 H616" marker-end="url(#arrow)"/>
+    <path d="M290 334 V222 H314" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M710 334 V222 H686" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   </g>
-  <rect x="390" y="100" width="220" height="90" rx="45" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
-  <text x="500" y="140" font-size="19" font-weight="bold" text-anchor="middle">See it online</text>
-  <text x="500" y="164" font-size="16" fill="#475569" text-anchor="middle">optional</text>
+  <path d="M385 282 A66 66 0 0 1 352 160 A50 50 0 0 1 410 104 A130 130 0 0 1 590 104 A50 50 0 0 1 648 160 A66 66 0 0 1 615 282 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="500" y="112" font-size="19" font-weight="bold" text-anchor="middle">Arduino Cloud</text>
+  <text x="500" y="133" font-size="16" fill="#475569" text-anchor="middle">optional</text>
 
+  <!-- Dashboard with a temperature graph -->
+  <g transform="translate(-5 0)">
+  <rect x="390" y="146" width="230" height="122" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="404" y="170" font-size="15">Temperature</text>
+  <text x="606" y="171" font-size="18" font-weight="bold" text-anchor="end">25 °C</text>
+  <path d="M404 196 H606 M404 218 H606 M404 240 H606" stroke="#e2e8f0" stroke-width="1.5"/>
+  <path d="M404 182 V256 H606" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <polyline points="406,244 432,238 458,241 484,222 510,212 536,216 562,200 600,203" fill="none" stroke="#0369a1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="600" cy="203" r="5" fill="#0369a1"/>
+  </g>
+
+  <text x="500" y="312" font-size="16" fill="#475569" text-anchor="middle">Also sends program updates to both boxes</text>
+
+  <!-- Mobile app: shows the same dashboard from the cloud -->
+  <path d="M658 140 H814" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+  <text x="736" y="128" font-size="16" fill="#0369a1" text-anchor="middle">Internet</text>
+  <rect x="822" y="58" width="100" height="172" rx="14" fill="#334155"/>
+  <rect x="829" y="74" width="86" height="136" rx="4" fill="#ffffff"/>
+  <circle cx="872" cy="220" r="4" fill="#cbd5e1"/>
+  <text x="872" y="97" font-size="13" text-anchor="middle">Temperature</text>
+  <text x="872" y="125" font-size="21" font-weight="bold" text-anchor="middle">25 °C</text>
+  <path d="M838 140 V198 H906" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <polyline points="840,189 849,186 857,187 866,175 875,168 884,171 892,158 902,160" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="902" cy="160" r="4" fill="#0369a1"/>
+  <text x="872" y="254" font-size="17" text-anchor="middle">Mobile app</text>
+
+  <!-- Everything below the cloud -->
+  <g transform="translate(0 100)">
   <!-- Thermometer -->
   <rect x="76" y="235" width="24" height="84" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
   <circle cx="88" cy="326" r="20" fill="#dc2626" stroke="#475569" stroke-width="3"/>
@@ -46,6 +74,33 @@
   <circle cx="910" cy="295" r="36" fill="#16a34a" stroke="#475569" stroke-width="3"/>
   <text x="910" y="378" font-size="17" text-anchor="middle">Colored light</text>
 
+  <!-- Wi-Fi in both boxes -->
+  <g>
+    <g transform="translate(368 268)">
+      <path d="M-13 -9 A18 18 0 0 1 13 -9 M-8 -4 A11 11 0 0 1 8 -4" fill="none" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="0" cy="2" r="3" fill="#0369a1"/>
+    </g>
+    <g transform="translate(788 268)">
+      <path d="M-13 -9 A18 18 0 0 1 13 -9 M-8 -4 A11 11 0 0 1 8 -4" fill="none" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="0" cy="2" r="3" fill="#0369a1"/>
+    </g>
+  </g>
+  <g font-size="16" fill="#0369a1">
+    <text x="278" y="205" text-anchor="end">Wi-Fi</text>
+    <text x="722" y="205">Wi-Fi</text>
+  </g>
+
+  <!-- Warning lights on the boxes (off, because everything works in this picture) -->
+  <path d="M230 350 V368 M650 350 V368" stroke="#475569" stroke-width="3"/>
+  <g fill="#fee2e2" stroke="#dc2626" stroke-width="2.5">
+    <circle cx="230" cy="377" r="10"/>
+    <circle cx="650" cy="377" r="10"/>
+  </g>
+  <g font-size="16">
+    <text x="249" y="383">Warning light</text>
+    <text x="669" y="383">Warning light</text>
+  </g>
+
   <!-- Colors -->
   <rect x="40" y="415" width="440" height="210" rx="12" fill="#f8fafc" stroke="#d1d5db"/>
   <text x="64" y="450" font-size="19" font-weight="bold">What the colored light means</text>
@@ -62,10 +117,10 @@
     <text x="106" y="595"><tspan font-weight="bold">Off:</tspan> no temperature is arriving</text>
   </g>
 
-  <!-- Warning lights -->
+  <!-- What the warning lights mean -->
   <rect x="520" y="415" width="440" height="210" rx="12" fill="#f8fafc" stroke="#d1d5db"/>
   <text x="544" y="450" font-size="19" font-weight="bold">If something goes wrong</text>
-  <text x="544" y="478" font-size="17">Each box also has a small red warning light.</text>
+  <text x="544" y="478" font-size="17">Each box has its own red warning light.</text>
   <g fill="#dc2626" stroke="#475569" stroke-width="2">
     <circle cx="558" cy="517" r="9"/>
     <circle cx="558" cy="553" r="9"/>
@@ -73,10 +128,11 @@
   <g fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round">
     <path d="M558 503 V499 M558 531 V535 M544 517 H540 M572 517 H576"/>
   </g>
-  <circle cx="558" cy="589" r="9" fill="#e5e7eb" stroke="#475569" stroke-width="2"/>
+  <circle cx="558" cy="589" r="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
   <g font-size="17">
     <text x="590" y="523"><tspan font-weight="bold">Blinking:</tspan> this box has a problem</text>
     <text x="590" y="559"><tspan font-weight="bold">Steady:</tspan> the other box is not responding</text>
     <text x="590" y="595"><tspan font-weight="bold">Off:</tspan> no problem found</text>
+  </g>
   </g>
 </svg>

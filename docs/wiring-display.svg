@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
+  <title id="t">Display box wiring</title>
+  <desc id="d">ESP32 to RGB module: D26 to R, D27 to B, D14 to G, GND to GND. ESP32 D25 through a 220 ohm resistor to the warning light, then to GND. ESP32 to CAN module: D23 to SI, D19 to SO, D18 to SCK, D5 to CS, GND to GND, 3V3 to VCC. CANH, CANL and GND go to the sensor box.</desc>
+  <rect x="1" y="1" width="1098" height="698" rx="16" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="30" y="46" font-size="25" text-anchor="start" font-weight="bold">Display box wiring</text>
+  <!-- Wires on the left -->
+  <g fill="none" stroke-linejoin="round">
+  <path d="M400 500 H50 V190 H185" stroke="#ffffff" stroke-width="9"/><path d="M400 500 H50 V190 H185" stroke="#1f2937" stroke-width="3.5"/>
+  <path d="M400 320 H365 V190 H185" stroke="#ffffff" stroke-width="9"/><path d="M400 320 H365 V190 H185" stroke="#be185d" stroke-width="3.5"/>
+  <path d="M400 350 H220" stroke="#ffffff" stroke-width="9"/><path d="M400 350 H220" stroke="#dc2626" stroke-width="3.5"/>
+  <path d="M400 380 H220" stroke="#ffffff" stroke-width="9"/><path d="M400 380 H220" stroke="#0284c7" stroke-width="3.5"/>
+  <path d="M400 410 H220" stroke="#ffffff" stroke-width="9"/><path d="M400 410 H220" stroke="#16a34a" stroke-width="3.5"/>
+  <path d="M220 440 H250 V500" stroke="#ffffff" stroke-width="9"/><path d="M220 440 H250 V500" stroke="#1f2937" stroke-width="3.5"/>
+  </g>
+  <circle cx="250" cy="500" r="6.5" fill="#1f2937"/>
+  <!-- Colored light module -->
+  <rect x="90" y="325" width="140" height="140" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <circle cx="135" cy="395" r="25" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="160" y="292" font-size="17" text-anchor="middle" font-weight="bold">Colored light</text>
+  <text x="160" y="312" font-size="15" text-anchor="middle">RGB module</text>
+  <rect x="216" y="344" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="208" y="355" font-size="15" text-anchor="end" font-weight="bold">R</text>
+  <rect x="216" y="374" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="208" y="385" font-size="15" text-anchor="end" font-weight="bold">B</text>
+  <rect x="216" y="404" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="208" y="415" font-size="15" text-anchor="end" font-weight="bold">G</text>
+  <rect x="216" y="434" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="208" y="445" font-size="15" text-anchor="end" font-weight="bold">GND</text>
+  <!-- Warning light with resistor -->
+  <rect x="255" y="180" width="56" height="20" rx="6" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+  <text x="283" y="195" font-size="13" text-anchor="middle">220 Ω</text>
+  <circle cx="185" cy="190" r="17" fill="#fecaca" stroke="#dc2626" stroke-width="2.5"/>
+  <path d="M171 176 V204" stroke="#dc2626" stroke-width="4"/>
+  <text x="211" y="181" font-size="19" text-anchor="start" font-weight="bold">+</text>
+  <text x="151" y="181" font-size="19" text-anchor="start" font-weight="bold">−</text>
+  <text x="130" y="158" font-size="17" text-anchor="start" font-weight="bold">Warning light</text>
+  <!-- Wires to the CAN module and the other box -->
+  <g fill="none" stroke-linejoin="round">
+  <path d="M560 500 H960" stroke="#ffffff" stroke-width="9"/><path d="M560 500 H960" stroke="#1f2937" stroke-width="3.5"/>
+  <path d="M640 500 V360 H730" stroke="#ffffff" stroke-width="9"/><path d="M640 500 V360 H730" stroke="#1f2937" stroke-width="3.5"/>
+  <path d="M560 530 H680 V400 H730" stroke="#ffffff" stroke-width="9"/><path d="M560 530 H680 V400 H730" stroke="#dc2626" stroke-width="3.5"/>
+  <path d="M560 110 H690 V200 H730" stroke="#ffffff" stroke-width="9"/><path d="M560 110 H690 V200 H730" stroke="#0284c7" stroke-width="3.5"/>
+  <path d="M560 260 H670 V240 H730" stroke="#ffffff" stroke-width="9"/><path d="M560 260 H670 V240 H730" stroke="#7c3aed" stroke-width="3.5"/>
+  <path d="M560 290 H650 V280 H730" stroke="#ffffff" stroke-width="9"/><path d="M560 290 H650 V280 H730" stroke="#b7791f" stroke-width="3.5"/>
+  <path d="M560 320 H730" stroke="#ffffff" stroke-width="9"/><path d="M560 320 H730" stroke="#64748b" stroke-width="3.5"/>
+  <path d="M890 240 H960" stroke="#ffffff" stroke-width="9"/><path d="M890 240 H960" stroke="#ea580c" stroke-width="3.5"/>
+  <path d="M890 280 H960" stroke="#ffffff" stroke-width="9"/><path d="M890 280 H960" stroke="#c026d3" stroke-width="3.5"/>
+  </g>
+  <circle cx="640" cy="500" r="6.5" fill="#1f2937"/>
+  <!-- CAN module -->
+  <rect x="730" y="165" width="160" height="270" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="810" y="152" font-size="17" text-anchor="middle" font-weight="bold">CAN module</text>
+  <text x="810" y="456" font-size="15" text-anchor="middle">MCP2515, 3.3 V type</text>
+  <rect x="732" y="194" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="752" y="205" font-size="15" text-anchor="start" font-weight="bold">SI</text>
+  <rect x="732" y="234" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="752" y="245" font-size="15" text-anchor="start" font-weight="bold">SO</text>
+  <rect x="732" y="274" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="752" y="285" font-size="15" text-anchor="start" font-weight="bold">SCK</text>
+  <rect x="732" y="314" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="752" y="325" font-size="15" text-anchor="start" font-weight="bold">CS</text>
+  <rect x="732" y="354" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="752" y="365" font-size="15" text-anchor="start" font-weight="bold">GND</text>
+  <rect x="732" y="394" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="752" y="405" font-size="15" text-anchor="start" font-weight="bold">VCC</text>
+  <rect x="876" y="234" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="868" y="245" font-size="15" text-anchor="end" font-weight="bold">CANH</text>
+  <rect x="876" y="274" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="868" y="285" font-size="15" text-anchor="end" font-weight="bold">CANL</text>
+  <!-- The other box -->
+  <rect x="960" y="165" width="120" height="370" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1020" y="192" font-size="15" text-anchor="middle">To the</text>
+  <text x="1020" y="212" font-size="15" text-anchor="middle" font-weight="bold">sensor box</text>
+  <text x="972" y="245" font-size="15" text-anchor="start" font-weight="bold">CANH</text>
+  <text x="972" y="285" font-size="15" text-anchor="start" font-weight="bold">CANL</text>
+  <text x="972" y="505" font-size="15" text-anchor="start" font-weight="bold">GND</text>
+  <!-- ESP32 board, USB connector at the bottom -->
+  <rect x="400" y="80" width="160" height="495" rx="10" fill="#1e293b"/>
+  <rect x="455" y="562" width="50" height="28" rx="3" fill="#cbd5e1" stroke="#475569"/>
+  <text x="480" y="581" font-size="13" text-anchor="middle">USB</text>
+  <text x="480" y="70" font-size="17" text-anchor="middle" font-weight="bold">ESP32 board</text>
+  <circle cx="408" cy="110" r="3.5" fill="#64748b"/>
+  <text x="422" y="114" font-size="12" text-anchor="start" fill="#94a3b8">EN</text>
+  <circle cx="408" cy="140" r="3.5" fill="#64748b"/>
+  <text x="422" y="144" font-size="12" text-anchor="start" fill="#94a3b8">VP</text>
+  <circle cx="408" cy="170" r="3.5" fill="#64748b"/>
+  <text x="422" y="174" font-size="12" text-anchor="start" fill="#94a3b8">VN</text>
+  <circle cx="408" cy="200" r="3.5" fill="#64748b"/>
+  <text x="422" y="204" font-size="12" text-anchor="start" fill="#94a3b8">D34</text>
+  <circle cx="408" cy="230" r="3.5" fill="#64748b"/>
+  <text x="422" y="234" font-size="12" text-anchor="start" fill="#94a3b8">D35</text>
+  <circle cx="408" cy="260" r="3.5" fill="#64748b"/>
+  <text x="422" y="264" font-size="12" text-anchor="start" fill="#94a3b8">D32</text>
+  <circle cx="408" cy="290" r="3.5" fill="#64748b"/>
+  <text x="422" y="294" font-size="12" text-anchor="start" fill="#94a3b8">D33</text>
+  <rect x="402" y="314" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="422" y="325" font-size="15" text-anchor="start" font-weight="bold" fill="#ffffff">D25</text>
+  <rect x="402" y="344" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="422" y="355" font-size="15" text-anchor="start" font-weight="bold" fill="#ffffff">D26</text>
+  <rect x="402" y="374" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="422" y="385" font-size="15" text-anchor="start" font-weight="bold" fill="#ffffff">D27</text>
+  <rect x="402" y="404" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="422" y="415" font-size="15" text-anchor="start" font-weight="bold" fill="#ffffff">D14</text>
+  <circle cx="408" cy="440" r="3.5" fill="#64748b"/>
+  <text x="422" y="444" font-size="12" text-anchor="start" fill="#94a3b8">D12</text>
+  <circle cx="408" cy="470" r="3.5" fill="#64748b"/>
+  <text x="422" y="474" font-size="12" text-anchor="start" fill="#94a3b8">D13</text>
+  <rect x="402" y="494" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="422" y="505" font-size="15" text-anchor="start" font-weight="bold" fill="#ffffff">GND</text>
+  <circle cx="408" cy="530" r="3.5" fill="#64748b"/>
+  <text x="422" y="534" font-size="12" text-anchor="start" fill="#94a3b8">VIN</text>
+  <rect x="546" y="104" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="538" y="115" font-size="15" text-anchor="end" font-weight="bold" fill="#ffffff">D23</text>
+  <circle cx="552" cy="140" r="3.5" fill="#64748b"/>
+  <text x="538" y="144" font-size="12" text-anchor="end" fill="#94a3b8">D22</text>
+  <circle cx="552" cy="170" r="3.5" fill="#64748b"/>
+  <text x="538" y="174" font-size="12" text-anchor="end" fill="#94a3b8">TX0</text>
+  <circle cx="552" cy="200" r="3.5" fill="#64748b"/>
+  <text x="538" y="204" font-size="12" text-anchor="end" fill="#94a3b8">RX0</text>
+  <circle cx="552" cy="230" r="3.5" fill="#64748b"/>
+  <text x="538" y="234" font-size="12" text-anchor="end" fill="#94a3b8">D21</text>
+  <rect x="546" y="254" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="538" y="265" font-size="15" text-anchor="end" font-weight="bold" fill="#ffffff">D19</text>
+  <rect x="546" y="284" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="538" y="295" font-size="15" text-anchor="end" font-weight="bold" fill="#ffffff">D18</text>
+  <rect x="546" y="314" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="538" y="325" font-size="15" text-anchor="end" font-weight="bold" fill="#ffffff">D5</text>
+  <circle cx="552" cy="350" r="3.5" fill="#64748b"/>
+  <text x="538" y="354" font-size="12" text-anchor="end" fill="#94a3b8">TX2</text>
+  <circle cx="552" cy="380" r="3.5" fill="#64748b"/>
+  <text x="538" y="384" font-size="12" text-anchor="end" fill="#94a3b8">RX2</text>
+  <circle cx="552" cy="410" r="3.5" fill="#64748b"/>
+  <text x="538" y="414" font-size="12" text-anchor="end" fill="#94a3b8">D4</text>
+  <circle cx="552" cy="440" r="3.5" fill="#64748b"/>
+  <text x="538" y="444" font-size="12" text-anchor="end" fill="#94a3b8">D2</text>
+  <circle cx="552" cy="470" r="3.5" fill="#64748b"/>
+  <text x="538" y="474" font-size="12" text-anchor="end" fill="#94a3b8">D15</text>
+  <rect x="546" y="494" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="538" y="505" font-size="15" text-anchor="end" font-weight="bold" fill="#ffffff">GND</text>
+  <rect x="546" y="524" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="538" y="535" font-size="15" text-anchor="end" font-weight="bold" fill="#ffffff">3V3</text>
+
+  <!-- Notes -->
+  <circle cx="42" cy="665" r="6.5" fill="#1f2937"/>
+  <text x="58" y="670" font-size="15" text-anchor="start">Wires joined here: use a breadboard</text>
+  <rect x="394" y="659" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="414" y="670" font-size="15" text-anchor="start">Pin that is used</text>
+  <circle cx="590" cy="665" r="4" fill="#64748b"/>
+  <text x="602" y="670" font-size="15" text-anchor="start">Pin that is not used</text>
+  <text x="780" y="670" font-size="15" text-anchor="start">− is the short leg of the light</text>
+</svg>
