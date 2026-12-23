@@ -26,6 +26,17 @@ After changing the code, build again. The simulation restarts by itself.
 - chips/                 custom chips, already compiled (.wasm)
 - chips/canmonitor.*     CAN monitor: shows the latest messages on the bus
 - lib/autowp-mcp2515/    CAN library by autowp (MIT license)
+- test/                  tests for both programs, with fake hardware in test/fakes/
+
+## Tests
+
+The tests run on your computer, without an ESP32 or the simulator. They need a C++
+compiler (on a Mac: xcode-select --install). In a PlatformIO terminal, run:
+
+    pio test -e native
+
+Or in VS Code: PlatformIO icon (alien head) > Project Tasks > native > Advanced > Test.
+The general Test button skips the tests, because it uses the two ESP32 programs.
 
 ## Red error LEDs
 
