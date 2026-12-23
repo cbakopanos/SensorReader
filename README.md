@@ -1,5 +1,9 @@
 # CAN bus between two ESP32s (Wokwi for VS Code)
 
+![Overview: a sensor box measures the temperature and sends it by cable to a display box, which shows it as a blue, green or red light](docs/overview.svg)
+
+The same in technical terms:
+
     Temp sensor > ESP32 no. 1 > MCP2515 == CANH/CANL == MCP2515 > ESP32 no. 2 > RGB LED
 
 ## Run it
