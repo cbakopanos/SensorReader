@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
-  <title id="t">How the temperature light works</title>
-  <desc id="d">A thermometer is connected to a sensor box. The sensor box sends the temperature through a cable to a display box, which turns on a colored light: blue for cold, green for normal, red for hot. The display box also decides if heating is needed and tells the sensor box, which switches a heater on or off. Each box has a red warning light for problems. Both boxes have Wi-Fi. Through Arduino Cloud, which is optional, people can see a dashboard with a temperature graph and send program updates to both boxes. A mobile app connects to Arduino Cloud and shows the same temperature.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 890" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
+  <title id="t">How the temperature light and the heater work</title>
+  <desc id="d">A thermometer is connected to a sensor box. The sensor box sends the temperature through a cable to a display box, which turns on a colored light: blue for cold, green for normal, red for hot. The display box also decides if heating is needed and tells the sensor box, which switches a heater on or off with a relay: on at 19 degrees or less, off at 21 degrees or more, and unchanged in between. Each box has a red warning light for problems. Both boxes have Wi-Fi. Through Arduino Cloud, which is optional, people can see a dashboard with a temperature graph and send program updates to both boxes. A mobile app connects to Arduino Cloud and shows the same temperature.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
     </marker>
   </defs>
 
-  <rect x="1" y="1" width="998" height="758" rx="16" fill="#ffffff" stroke="#d1d5db"/>
-  <text x="40" y="50" font-size="28" font-weight="bold">A light that shows how warm it is</text>
+  <rect x="1" y="1" width="998" height="888" rx="16" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="40" y="50" font-size="28" font-weight="bold">Temperature light and heater</text>
 
   <!-- Arduino Cloud (optional): information goes up, program updates come down -->
   <g fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6">
@@ -55,7 +55,10 @@
   <path d="M116 295 H182" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
 
   <!-- Heater, switched by the sensor box -->
-  <path d="M215 240 V160 H140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M215 240 V185" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M180 160 H140" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="180" y="142" width="70" height="36" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+  <text x="215" y="166" font-size="17" text-anchor="middle">Relay</text>
   <rect x="44" y="132" width="88" height="56" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
   <path d="M64 142 V178 M80 142 V178 M96 142 V178 M112 142 V178" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/>
   <text x="88" y="120" font-size="17" text-anchor="middle">Heater</text>
@@ -141,6 +144,17 @@
     <text x="590" y="523"><tspan font-weight="bold">Blinking:</tspan> this box has a problem</text>
     <text x="590" y="559"><tspan font-weight="bold">Steady:</tspan> the other box is not responding</text>
     <text x="590" y="595"><tspan font-weight="bold">Off:</tspan> no problem found</text>
+  </g>
+
+  <!-- When the heater is on -->
+  <rect x="40" y="645" width="920" height="115" rx="12" fill="#f8fafc" stroke="#d1d5db"/>
+  <text x="64" y="680" font-size="19" font-weight="bold">When the heater is on</text>
+  <text x="936" y="680" font-size="16" fill="#475569" text-anchor="end">You can change both limits</text>
+  <g font-size="17">
+    <text x="64" y="712"><tspan font-weight="bold">On:</tspan> 19 °C or less</text>
+    <text x="300" y="712"><tspan font-weight="bold">Stays as it is:</tspan> between the limits</text>
+    <text x="680" y="712"><tspan font-weight="bold">Off:</tspan> 21 °C or more</text>
+    <text x="64" y="742">Also off if the thermometer is broken or the display box stops sending.</text>
   </g>
   </g>
 </svg>
