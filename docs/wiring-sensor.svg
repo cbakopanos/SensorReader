@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
   <title id="t">Sensor box wiring</title>
-  <desc id="d">ESP32 to temperature sensor: 3V3 to VCC, GND to GND, D34 to OUT. ESP32 D25 through a 220 ohm resistor to the warning light, then to GND. ESP32 to CAN module: D23 to SI, D19 to SO, D18 to SCK, D5 to CS, GND to GND, 3V3 to VCC. CANH, CANL and GND go to the display box.</desc>
+  <desc id="d">ESP32 to temperature sensor: 3V3 to VCC, GND to GND, D34 to OUT. ESP32 D25 through a 220 ohm resistor to the warning light, then to GND. ESP32 to relay module: 3V3 to VCC, GND to GND, D26 to IN. The relay contacts COM and NO switch the heater, which has its own power supply. ESP32 to CAN module: D23 to SI, D19 to SO, D18 to SCK, D5 to CS, GND to GND, 3V3 to VCC. CANH, CANL and GND go to the display box.</desc>
   <rect x="1" y="1" width="1098" height="698" rx="16" fill="#ffffff" stroke="#d1d5db"/>
   <text x="30" y="46" font-size="25" text-anchor="start" font-weight="bold">Sensor box wiring</text>
   <!-- Wires on the left -->
@@ -31,6 +31,31 @@
   <text x="266" y="311" font-size="19" text-anchor="start" font-weight="bold">+</text>
   <text x="206" y="311" font-size="19" text-anchor="start" font-weight="bold">−</text>
   <text x="225" y="358" font-size="15" text-anchor="start">Warning light</text>
+  <!-- Relay module and heater -->
+  <g fill="none" stroke-linejoin="round">
+  <path d="M400 350 H378 V400 H352" stroke="#ffffff" stroke-width="9"/><path d="M400 350 H378 V400 H352" stroke="#0284c7" stroke-width="3.5"/>
+  <path d="M205 430 H231" stroke="#ffffff" stroke-width="9"/><path d="M205 430 H231" stroke="#1f2937" stroke-width="3.5"/>
+  <path d="M100 460 H231" stroke="#ffffff" stroke-width="9"/><path d="M100 460 H231" stroke="#dc2626" stroke-width="3.5"/>
+  <path d="M270 474 V540" stroke="#ffffff" stroke-width="9"/><path d="M270 474 V540" stroke="#475569" stroke-width="3.5"/>
+  <path d="M320 474 V540" stroke="#ffffff" stroke-width="9"/><path d="M320 474 V540" stroke="#475569" stroke-width="3.5"/>
+  </g>
+  <circle cx="205" cy="430" r="6.5" fill="#1f2937"/>
+  <circle cx="100" cy="460" r="6.5" fill="#dc2626"/>
+  <rect x="225" y="376" width="133" height="104" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="235" y="405" font-size="14" text-anchor="start" font-weight="bold">Relay module</text>
+  <rect x="345" y="394" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="339" y="424" font-size="14" text-anchor="end" font-weight="bold">IN</text>
+  <rect x="226" y="424" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="243" y="435" font-size="14" text-anchor="start" font-weight="bold">GND</text>
+  <rect x="226" y="454" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="243" y="461" font-size="14" text-anchor="start" font-weight="bold">VCC</text>
+  <rect x="264" y="468" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <rect x="314" y="468" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="282" y="478" font-size="12" text-anchor="start" font-weight="bold">COM</text>
+  <text x="332" y="478" font-size="12" text-anchor="start" font-weight="bold">NO</text>
+  <rect x="225" y="535" width="133" height="66" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="291" y="562" font-size="17" text-anchor="middle" font-weight="bold">Heater</text>
+  <text x="291" y="585" font-size="14" text-anchor="middle">own power supply</text>
   <!-- Wires to the CAN module and the other box -->
   <g fill="none" stroke-linejoin="round">
   <path d="M560 500 H960" stroke="#ffffff" stroke-width="9"/><path d="M560 500 H960" stroke="#1f2937" stroke-width="3.5"/>
@@ -93,8 +118,8 @@
   <text x="422" y="294" font-size="12" text-anchor="start" fill="#94a3b8">D33</text>
   <rect x="402" y="314" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
   <text x="422" y="325" font-size="15" text-anchor="start" font-weight="bold" fill="#ffffff">D25</text>
-  <circle cx="408" cy="350" r="3.5" fill="#64748b"/>
-  <text x="422" y="354" font-size="12" text-anchor="start" fill="#94a3b8">D26</text>
+  <rect x="402" y="344" width="12" height="12" rx="2" fill="#fbbf24" stroke="#92400e"/>
+  <text x="422" y="355" font-size="15" text-anchor="start" font-weight="bold" fill="#ffffff">D26</text>
   <circle cx="408" cy="380" r="3.5" fill="#64748b"/>
   <text x="422" y="384" font-size="12" text-anchor="start" fill="#94a3b8">D27</text>
   <circle cx="408" cy="410" r="3.5" fill="#64748b"/>

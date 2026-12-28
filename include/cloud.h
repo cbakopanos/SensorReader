@@ -36,7 +36,14 @@ void addCloudVariable(T &variable, const char *name)
   ArduinoCloud.addPropertyReal(variable, name, Permission::Read).publishOnChange(0);
 }
 
-// Call this at the end of setup(), after addCloudVariable()
+// Lets Arduino Cloud change a variable too. After a restart, the value saved in the cloud is used.
+template <typename T>
+void addCloudSetting(T &variable, const char *name)
+{
+  ArduinoCloud.addPropertyReal(variable, name, Permission::ReadWrite).publishOnChange(0).onSync(onForceCloudSync);
+}
+
+// Call this at the end of setup(), after addCloudVariable() and addCloudSetting()
 inline void startCloud(const char *deviceId, const char *secretKey)
 {
   if (strlen(deviceId) == 0)

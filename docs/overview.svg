@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
   <title id="t">How the temperature light works</title>
-  <desc id="d">A thermometer is connected to a sensor box. The sensor box sends the temperature through a cable to a display box, which turns on a colored light: blue for cold, green for normal, red for hot. Each box has a red warning light for problems. Both boxes have Wi-Fi. Through Arduino Cloud, which is optional, people can see a dashboard with a temperature graph and send program updates to both boxes. A mobile app connects to Arduino Cloud and shows the same temperature.</desc>
+  <desc id="d">A thermometer is connected to a sensor box. The sensor box sends the temperature through a cable to a display box, which turns on a colored light: blue for cold, green for normal, red for hot. The display box also decides if heating is needed and tells the sensor box, which switches a heater on or off. Each box has a red warning light for problems. Both boxes have Wi-Fi. Through Arduino Cloud, which is optional, people can see a dashboard with a temperature graph and send program updates to both boxes. A mobile app connects to Arduino Cloud and shows the same temperature.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
@@ -54,20 +54,28 @@
   <text x="88" y="378" font-size="17" text-anchor="middle">Thermometer</text>
   <path d="M116 295 H182" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
 
+  <!-- Heater, switched by the sensor box -->
+  <path d="M215 240 V160 H140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="44" y="132" width="88" height="56" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/>
+  <path d="M64 142 V178 M80 142 V178 M96 142 V178 M112 142 V178" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/>
+  <text x="88" y="120" font-size="17" text-anchor="middle">Heater</text>
+
   <!-- Sensor box -->
   <rect x="190" y="240" width="200" height="110" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
   <text x="290" y="288" font-size="21" font-weight="bold" text-anchor="middle">Sensor box</text>
-  <text x="290" y="316" font-size="16" text-anchor="middle">measures</text>
+  <text x="290" y="316" font-size="16" text-anchor="middle">measures and switches</text>
 
   <!-- Cable -->
-  <path d="M390 295 H602" stroke="#475569" stroke-width="6" marker-end="url(#arrow)"/>
-  <text x="494" y="276" font-size="17" text-anchor="middle">“It is 25 °C”</text>
-  <text x="494" y="328" font-size="16" fill="#475569" text-anchor="middle">by cable, twice a second</text>
+  <path d="M390 283 H602" stroke="#475569" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M610 311 H398" stroke="#475569" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="500" y="264" font-size="17" text-anchor="middle">“It is 25 °C”</text>
+  <text x="500" y="340" font-size="17" text-anchor="middle">“Heater off”</text>
+  <text x="500" y="364" font-size="16" fill="#475569" text-anchor="middle">by cable, twice a second</text>
 
   <!-- Display box -->
   <rect x="610" y="240" width="200" height="110" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
   <text x="710" y="288" font-size="21" font-weight="bold" text-anchor="middle">Display box</text>
-  <text x="710" y="316" font-size="16" text-anchor="middle">picks the color</text>
+  <text x="710" y="316" font-size="16" text-anchor="middle">makes all decisions</text>
   <path d="M810 295 H866" stroke="#475569" stroke-width="4" marker-end="url(#arrow)"/>
 
   <!-- Light -->

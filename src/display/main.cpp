@@ -1,8 +1,9 @@
 // ESP32 no. 2: display node
-// Receives the temperature over CAN and sets the RGB color
+// Makes all decisions: receives the temperature over CAN, sets the RGB color, and tells the
+// sensor node to turn the heater on or off
 // blue = cold, green = normal, red = hot, off = no messages
-// Red LED: fast blinking = CAN fault in this node (chip not found, or it cannot receive),
-//          steady = no messages
+// Red LED: fast blinking = CAN fault in this node (chip not found, or it cannot receive or send),
+//          steady = no messages, or the sensor node does not answer
 
 #include <Arduino.h>
 #include <SPI.h>
@@ -23,7 +24,17 @@ MCP2515 can(CS_PIN, 10000000, &SPI);
 unsigned long lastMessage = 0;
 unsigned long lastReceiveError = 0;
 
+// Heater limits in °C, can be changed in Arduino Cloud. These are the values without the cloud.
+int lowTemperature = 19;                     // heater on at or below this
+int highTemperature = 21;                    // heater off at or above this
+
+bool sendError = false;                      // the latest command was not answered (yet)
+bool sendFault = false;                      // command not accepted: the send buffers are full
+
 // Shown in Arduino Cloud
+bool heating = false;                        // latest command to the sensor node
+bool noAnswer = false;                       // commands go out, but the sensor node does not answer
+bool cannotSend = false;                     // commands are stuck in our own CAN chip
 int cloudTemperature = 0;
 bool noMessages = false;
 bool cannotReceive = false;                  // the CAN chip hears messages but cannot receive them
@@ -53,6 +64,32 @@ void showTemperature(int temperature)
   }
 }
 
+// Decides if the heater must be on. Between the two limits it stays as it is, so the relay
+// does not switch all the time.
+void decideHeating(int temperature)
+{
+  if (lowTemperature >= highTemperature || temperature >= highTemperature)
+  {
+    heating = false;                         // warm enough, or the limits make no sense
+  }
+  else if (temperature <= lowTemperature)
+  {
+    heating = true;
+  }
+}
+
+void sendHeaterCommand()
+{
+  struct can_frame message;
+  packHeater(message, heating);
+
+  noAnswer = sendError;                      // result of the commands before this one
+  sendError = false;
+  sendFault = can.sendMessage(&message) != MCP2515::ERROR_OK;
+  cannotSend = sendFault && !noAnswer;
+  Serial.println(heating ? "Heater: on" : "Heater: off");
+}
+
 void setup()
 {
   Serial.begin(115200);
@@ -70,6 +107,11 @@ void setup()
   addCloudVariable(cloudTemperature, "temperature");
   addCloudVariable(noMessages, "noMessages");
   addCloudVariable(cannotReceive, "cannotReceive");
+  addCloudVariable(heating, "heating");
+  addCloudVariable(noAnswer, "noAnswer");
+  addCloudVariable(cannotSend, "cannotSend");
+  addCloudSetting(lowTemperature, "lowTemperature");
+  addCloudSetting(highTemperature, "highTemperature");
   startCloud(DISPLAY_DEVICE_ID, DISPLAY_SECRET_KEY);
 }
 
@@ -85,29 +127,40 @@ void loop()
     Serial.println(temperature);
     showTemperature(temperature);
     cloudTemperature = temperature;
+    decideHeating(temperature);
+    sendHeaterCommand();
   }
 
-  // The CAN chip sets this flag when it hears a message but cannot receive it
+  // The CAN chip sets this flag when nobody answers our command, or when it hears a message
+  // but cannot receive it
   if (can.getInterrupts() & MCP2515::CANINTF_MERRF)
   {
     can.clearMERR();
-    lastReceiveError = millis();
+    if (isMessageWaiting(can))
+    {
+      sendError = true;
+    }
+    else
+    {
+      lastReceiveError = millis();
+    }
   }
 
   noMessages = millis() - lastMessage > MESSAGE_TIMEOUT;
   if (noMessages)
   {
     setColor(LOW, LOW, LOW);                 // no messages: LED off
+    heating = false;                         // the sensor node turns the heater off by itself
   }
 
   cannotReceive = noMessages && millis() - lastReceiveError <= MESSAGE_TIMEOUT;
-  if (!canReady || cannotReceive)
+  if (!canReady || cannotReceive || cannotSend)
   {
     updateErrorLed(ErrorLed::FastBlink);
   }
   else
   {
-    updateErrorLed(noMessages ? ErrorLed::Steady : ErrorLed::Off);
+    updateErrorLed(noMessages || noAnswer ? ErrorLed::Steady : ErrorLed::Off);
   }
 
   delay(10);                                 // lets the simulator run faster

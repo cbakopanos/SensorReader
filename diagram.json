@@ -20,7 +20,8 @@
     { "type": "wokwi-led", "id": "led1", "top": 158, "left": -150, "attrs": { "color": "red" } },
     { "type": "wokwi-resistor", "id": "r1", "top": 194, "left": -100, "attrs": { "value": "220" } },
     { "type": "wokwi-led", "id": "led2", "top": 270, "left": -150, "attrs": { "color": "red" } },
-    { "type": "wokwi-resistor", "id": "r2", "top": 306, "left": -100, "attrs": { "value": "220" } }
+    { "type": "wokwi-resistor", "id": "r2", "top": 306, "left": -100, "attrs": { "value": "220" } },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 90, "left": -420, "attrs": {} }
   ],
   "connections": [
     [ "esp1:TX0", "$serialMonitor:RX", "", [] ],
@@ -58,6 +59,9 @@
     [ "led1:A", "r1:1", "red", [ "v0" ] ],
     [ "r1:2", "esp1:D25", "red", [ "h21" ] ],
     [ "led1:C", "esp1:GND.2", "black", [ "v8", "h123" ] ],
+    [ "relay1:VCC", "esp1:3V3", "red", [] ],
+    [ "relay1:GND", "esp1:GND.2", "black", [] ],
+    [ "relay1:IN", "esp1:D26", "blue", [] ],
     [ "led2:A", "r2:1", "red", [ "v0" ] ],
     [ "r2:2", "esp2:D25", "red", [ "h30" ] ],
     [ "led2:C", "esp2:GND.2", "black", [ "v8", "h103" ] ],

@@ -11,6 +11,7 @@ that only exist there (such as the CAN monitor).
 | MCP2515 CAN module, **3.3 V type** | 1 | 1 |
 | Red LED and 220 Ω resistor (warning light) | 1 | 1 |
 | Temperature sensor module with 3 pins (10K thermistor, Beta 3950) | 1 | |
+| Relay module, 1 channel, **3.3 V type, high level trigger** | 1 | |
 | RGB LED module with built-in resistors (common cathode: it has a GND or − pin) | | 1 |
 | Breadboard, jumper wires, USB cable | 1 set | 1 set |
 
@@ -29,18 +30,33 @@ You also need 3 wires between the boxes. Twist the CANH and CANL wires together.
 
 ## Sensor box
 
-![Wiring of the sensor box: the ESP32 connects to the temperature sensor, the warning light and the CAN module](wiring-sensor.svg)
+![Wiring of the sensor box: the ESP32 connects to the temperature sensor, the warning light, the relay module and the CAN module](wiring-sensor.svg)
 
 | ESP32 pin | Goes to |
 |---|---|
-| 3V3 | Temperature sensor VCC, CAN module VCC |
-| GND | Temperature sensor GND, CAN module GND, warning light − (short leg) |
+| 3V3 | Temperature sensor VCC, CAN module VCC, relay module VCC |
+| GND | Temperature sensor GND, CAN module GND, relay module GND, warning light − (short leg) |
 | D34 | Temperature sensor OUT |
+| D26 | Relay module IN |
 | D25 | 220 Ω resistor, then warning light + (long leg) |
 | D23 | CAN module SI |
 | D19 | CAN module SO |
 | D18 | CAN module SCK |
 | D5 | CAN module CS |
+
+### Heater
+
+The relay works like a switch in one wire of the heater's own power supply:
+
+- Cut that wire (the + wire) and connect the two ends to **COM** and **NO**. Leave NC empty,
+  so the heater is off when the sensor box has no power.
+- Never power the heater from the ESP32.
+- Use a low-voltage heater (for example 12 V) and check that the relay is rated for its
+  voltage and current. **Mains voltage (230 V) can kill: leave that wiring to an electrician.**
+- The program is not a safety device. The heater needs its own protection against
+  overheating, such as a thermal fuse, because relay contacts can stick.
+
+Test the relay first without a heater: it clicks when it switches.
 
 ## Display box
 
@@ -104,12 +120,15 @@ in the file only works in the simulator.
    `Sending: 24` or similar, twice per second. A few degrees off is normal.
 3. Hold the temperature sensor between your fingers. The number must go **up**. If it goes
    down, your module is built the other way around: swap its VCC and GND wires.
+4. Cool the sensor to 19 °C or less, for example with a cold pack in a dry plastic bag. The
+   relay clicks on. When the sensor is at 21 °C or more again, it clicks off.
 
 | Problem | Check |
 |---|---|
 | "CAN not found, check wiring" | SI, SO, SCK, CS and power of that box's CAN module |
 | Both warning lights are on, and the colored light is off | CANH, CANL and GND between the boxes, the crystal value, the 120 Ω resistors |
 | "Sensor fault: check wiring" | The three wires of the temperature sensor |
+| The relay is on when it should be off, and the other way around | The relay module is probably low level trigger. Some have a jumper to change it (H/L) |
 | The colored light shows the wrong color | R, G and B wires |
 | The colored light is on when it should be off | The RGB module is probably common anode, which does not fit this program |
 

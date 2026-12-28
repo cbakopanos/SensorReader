@@ -2,14 +2,16 @@
 
 #pragma once
 
-enum class Permission { Read };
+enum class Permission { Read, ReadWrite };
 const int DBG_INFO = 0;
 inline void setDebugMessageLevel(int) {}
 
 struct FakeProperty
 {
-  void publishOnChange(float) {}
+  FakeProperty &publishOnChange(float) { return *this; }
+  FakeProperty &onSync(void (*)(FakeProperty &)) { return *this; }
 };
+inline void onForceCloudSync(FakeProperty &) {}
 
 struct FakeCloud
 {

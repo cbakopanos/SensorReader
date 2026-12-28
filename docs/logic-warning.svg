@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif" fill="#1f2937">
   <title id="t">How each box picks its warning light</title>
-  <desc id="d">Sensor box: a broken thermometer gives slow blinking; a problem with its own message chip gives fast blinking; no answer from the display box gives a steady light; otherwise off. Display box: a problem with its own message chip gives fast blinking; no temperature in the last 2 seconds gives a steady light; otherwise off.</desc>
+  <desc id="d">Sensor box: a broken thermometer gives slow blinking; a problem with its own message chip gives fast blinking; no answer or no commands from the display box give a steady light; otherwise off. Display box: a problem with its own message chip gives fast blinking; no temperature or no answer from the sensor box gives a steady light; otherwise off.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
@@ -33,7 +33,7 @@
   <text x="407.0" y="334" font-size="15" text-anchor="middle" fill="#475569">twice a second</text>
   <rect x="564" y="106" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
   <text x="669.0" y="143.0" font-size="17" text-anchor="middle">Does the display box</text>
-  <text x="669.0" y="166.0" font-size="17" text-anchor="middle">answer?</text>
+  <text x="669.0" y="166.0" font-size="17" text-anchor="middle">answer and send?</text>
   <path d="M669.0 190 V236" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
   <path d="M774 148.0 H820" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
   <text x="681.0" y="218" font-size="16" text-anchor="start" font-weight="bold">No</text>
@@ -58,15 +58,15 @@
   <text x="145.0" y="630" font-size="17" text-anchor="middle" font-weight="bold">Fast blinking</text>
   <text x="145.0" y="650" font-size="15" text-anchor="middle" fill="#475569">twice a second</text>
   <rect x="302" y="422" width="210" height="84" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
-  <text x="407.0" y="459.0" font-size="17" text-anchor="middle">Did a temperature arrive</text>
-  <text x="407.0" y="482.0" font-size="17" text-anchor="middle">in the last 2 seconds?</text>
+  <text x="407.0" y="459.0" font-size="17" text-anchor="middle">Does the sensor box</text>
+  <text x="407.0" y="482.0" font-size="17" text-anchor="middle">send and answer?</text>
   <path d="M407.0 506 V552" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)" marker-mid="none"/>
   <path d="M512 464.0 H558" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
   <text x="419.0" y="534" font-size="16" text-anchor="start" font-weight="bold">No</text>
   <text x="535.0" y="453.0" font-size="16" text-anchor="middle" font-weight="bold">Yes</text>
   <circle cx="407.0" cy="584" r="13" fill="#dc2626" stroke="#475569" stroke-width="2.5"/>
   <text x="407.0" y="630" font-size="17" text-anchor="middle" font-weight="bold">Steady</text>
-  <text x="407.0" y="650" font-size="15" text-anchor="middle" fill="#475569">no temperature</text>
+  <text x="407.0" y="650" font-size="15" text-anchor="middle" fill="#475569">no response</text>
   <circle cx="626" cy="464.0" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
   <text x="626" y="510.0" font-size="17" text-anchor="middle" font-weight="bold">Off</text>
   <text x="626" y="530.0" font-size="15" text-anchor="middle" fill="#475569">no problem found</text>

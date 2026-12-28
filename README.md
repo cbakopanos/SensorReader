@@ -1,6 +1,6 @@
 # CAN bus between two ESP32s (Wokwi for VS Code)
 
-![Overview: a sensor box measures the temperature and sends it by cable to a display box, which shows it as a blue, green or red light](docs/overview.svg)
+![Overview: a sensor box measures the temperature and sends it by cable to a display box, which shows it as a blue, green or red light and tells the sensor box to turn a heater on or off](docs/overview.svg)
 
 ## How the boxes decide
 
@@ -12,9 +12,23 @@ the right end.
 
 ![Colored light: off without a recent temperature, blue at 0 °C or less, red at 40 °C or more, otherwise green](docs/logic-light.svg)
 
+**The heater**
+
+The display box decides, and the sensor box only switches the relay:
+
+| Temperature | Heater |
+|---|---|
+| At or below the low limit (19 °C) | On |
+| Between the limits | Stays as it is |
+| At or above the high limit (21 °C) | Off |
+
+To change the limits, see [Heater limits](#heater-limits). The sensor box turns the heater
+off by itself in two cases: its temperature sensor is broken, or no command arrived for
+2 seconds.
+
 **The warning lights**
 
-![Warning lights: blinking for a problem in the box itself, steady when the other box does not respond, otherwise off](docs/logic-warning.svg)
+![Warning lights: blinking for a problem in the box itself, steady when the other box does not send or answer, otherwise off](docs/logic-warning.svg)
 
 The message chip is the part that sends and receives over the cable (MCP2515).
 All details are in [Red error LEDs](#red-error-leds).
@@ -22,6 +36,26 @@ All details are in [Red error LEDs](#red-error-leds).
 ## Technical overview
 
     Temp sensor > ESP32 no. 1 > MCP2515 == CANH/CANL == MCP2515 > ESP32 no. 2 > RGB LED
+    Relay       <
+
+- ESP32 no. 1 (sensor node) only measures and switches. It has no temperature limits.
+- ESP32 no. 2 (display node) makes all decisions. It replies to each temperature message
+  with a heater command.
+
+| CAN message | ID | Data |
+|---|---|---|
+| Temperature, sensor to display | 0x100 | 2 bytes, whole °C, signed |
+| Heater command, display to sensor | 0x101 | 1 byte, 1 = on, 0 = off |
+
+## Heater limits
+
+- Without Arduino Cloud: change `lowTemperature` and `highTemperature` in
+  src/display/main.cpp, then build again.
+- With Arduino Cloud: change the two variables on a dashboard, while the program runs. The
+  cloud values replace the ones in the program each time the node connects. Set both after
+  creating the Thing.
+
+The low limit must be below the high limit. Otherwise the heater stays off.
 
 ## Run it
 
@@ -37,8 +71,8 @@ After changing the code, build again. The simulation restarts by itself.
 
 ## Files
 
-- src/sensor/main.cpp    program for ESP32 no. 1 (temperature sensor)
-- src/display/main.cpp   program for ESP32 no. 2 (RGB LED)
+- src/sensor/main.cpp    program for ESP32 no. 1 (temperature sensor, heater relay)
+- src/display/main.cpp   program for ESP32 no. 2 (RGB LED, decisions)
 - include/can_protocol.h CAN message format shared by both programs
 - include/cloud.h        Arduino Cloud connection, shared by both programs
 - include/error_led.h    red error LED, shared by both programs
@@ -80,6 +114,8 @@ is its power LED, and is always on.)
 |---|---|---|
 | Temperature sensor broken | Slow blinking (once per second) | Steady |
 | "Stop sending" on the sensor's CAN chip | Fast blinking (twice per second) | Steady |
+| "Stop receiving" on the sensor's CAN chip | Fast blinking | Steady |
+| "Stop sending" on the display's CAN chip | Steady | Fast blinking |
 | "Stop receiving" on the display's CAN chip | Steady | Fast blinking (twice per second) |
 | Sensor's CAN chip not found | Fast blinking | Steady |
 | Display's CAN chip not found | Steady | Fast blinking |
@@ -88,8 +124,8 @@ is its power LED, and is always on.)
 
 The display node only notices that its own chip cannot receive while the sensor is
 sending. With both faults at once ("Stop sending" on the sensor's chip too), the bus
-is silent and its LED is steady. If only the program of the display node hangs, no red LED
-turns on, because its CAN chip still answers.
+is silent and its LED is steady. If only the program of the display node hangs, its CAN chip
+still answers, but the commands stop: the sensor node's LED is steady and the heater turns off.
 
 When the display node gets no messages, its RGB LED also turns off (grey).
 
@@ -99,12 +135,13 @@ Each node can show its temperature and faults in Arduino Cloud. Without IDs and
 keys, the nodes work as usual, without the cloud.
 
 1. In Arduino Cloud, add one ESP32 device per node and save its Device ID and Secret Key.
-2. Create one Thing per device with these variables (Read Only, On change):
+2. Create one Thing per device with these variables (On change; Read Only,
+   except lowTemperature and highTemperature, which are Read & Write):
 
    | Thing | Integer number | Boolean |
    |---|---|---|
-   | Sensor | temperature | sensorFault, canFault, noAnswer |
-   | Display | temperature | noMessages, cannotReceive |
+   | Sensor | temperature | sensorFault, canFault, noAnswer, noCommands |
+   | Display | temperature, lowTemperature, highTemperature | heating, noMessages, noAnswer, cannotReceive, cannotSend |
 
 3. Copy include/cloud_secrets.example.h to include/cloud_secrets.h and fill in the
    IDs and keys. Git ignores this file: do not share it.
@@ -142,8 +179,8 @@ back to 0 to continue. Each chip has its own sliders.
   still send. Try it on the chip of ESP32 no. 2 (the display): the CAN monitor
   shows NAK, because the sensor gets no answer and keeps trying.
 
-In both cases, after about 2 seconds, the RGB LED turns off and the red LEDs
-show the fault (see "Red error LEDs"). When you move the slider back,
+In both examples, after about 2 seconds, the RGB LED and the heater relay turn off and the
+red LEDs show the fault (see "Red error LEDs"). When you move the slider back,
 the old messages that were waiting (up to 3) are sent first, then new ones.
 
 ## Tools
